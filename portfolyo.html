@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mesutv44</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: black;
+      color: #00ff66;
+      font-family: "Courier New", monospace;
+      overflow: hidden;
+    }
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 0;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+    .box {
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid #00ff66;
+      box-shadow: 0 0 20px #00ff66;
+      padding: 40px;
+      max-width: 700px;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 32px;
+    }
+    p {
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .cursor::after {
+      content: "▌";
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="content">
+  <div class="box">
+    <h1>xbedoqwz/vegasmamiy</h1>
+    <p class="cursor">> cloudflare saldırısı(Çoğu ünlü web sitesinin çökmesine sebep oldu)</p>
+    <p>> İsrai devlet başkanının datasını çekmek(Aradık uğraştık korkudan numarasını değiştirdi)</p>
+    <p>> Sayısız cc(En küçük cc miz 25k)</p>
+    <p>> 101miyon data sızdırması(çoğu sorgu paneli bu datayı kullanıyor)</p>
+    
+    <br>
+    <p><em>Bunlar yaptıklarımızın küçük bir kısmı"Cesur ol özgür yaşa"</em></p>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById("matrix");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%";
+  const fontSize = 16;
+  const columns = canvas.width / fontSize;
+  const drops = [];
+
+  for (let i = 0; i < columns; i++) drops[i] = 1;
+
+  function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ff66";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(drawMatrix, 33);
+
+  window.onresize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  };
+</script>
+
+</body>
+</html>
